@@ -2,6 +2,7 @@
 bin/
 obj/
 out/
+artifacts/
 
 # Build / survey logs
 *.log

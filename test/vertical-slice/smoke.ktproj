@@ -9,13 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="dotktx.atomicfu">
-      <HintPath>../../../dotktx.atomicfu/dist/dotktx.atomicfu.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
-    <Reference Include="dotktx.coroutines">
-      <HintPath>../../bin/Release/net10.0/dotktx.coroutines.dll</HintPath>
-      <Private>true</Private>
-    </Reference>
+    <ProjectReference Include="../../coroutines.ktproj" />
   </ItemGroup>
 </Project>

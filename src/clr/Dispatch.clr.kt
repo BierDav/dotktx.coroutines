@@ -234,7 +234,7 @@ private class FixedThreadPoolDispatcher(nThreads: Int, private val name: String)
     init {
         var i = 0
         while (i < nThreads) {
-            val worker = Thread({ runLoop() })
+            val worker = Thread({ -> runLoop() })
             worker.IsBackground = true
             worker.Name = "$name-$i"
             worker.Start()

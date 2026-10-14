@@ -1,4 +1,5 @@
 import System.Threading.ThreadPool
+import System.Threading.Thread
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
 import kotlinx.atomicfu.atomic
@@ -20,6 +21,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.newFixedThreadPoolContext
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
@@ -155,6 +157,21 @@ fun main() {
         }
         assertTrue(defaultContext, "Dispatchers.Default not installed by withContext")
         passed("withContext/continuation-interception")
+
+        val fixedPool = newFixedThreadPoolContext(2, "smoke-pool")
+        try {
+            val fixedResult = withContext(fixedPool) {
+                assertTrue(Thread.CurrentThread.IsBackground, "fixed pool worker is not a background thread")
+                assertTrue(Thread.CurrentThread.Name?.startsWith("smoke-pool-") == true, "fixed pool worker name")
+                delay(5)
+                assertTrue(Thread.CurrentThread.Name?.startsWith("smoke-pool-") == true, "fixed pool lost its worker after delay")
+                42
+            }
+            assertEquals(42, fixedResult, "fixed pool result")
+        } finally {
+            fixedPool.close()
+        }
+        passed("dispatchers/fixed-thread-pool")
 
         val stubMain = StubMainDispatcher()
         Dispatchers.setMain(stubMain)

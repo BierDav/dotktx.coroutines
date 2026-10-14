@@ -12,14 +12,17 @@
     <OutputType>Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>dotktx.coroutines</AssemblyName>
+    <PackageId>dotktx.coroutines</PackageId>
+    <Version>0.9.1+1.11.0</Version>
+    <Authors>yutaka,JetBrains</Authors>
+    <Description>CLR port of kotlinx.coroutines 1.11.0 for DotKt.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <Nullable>disable</Nullable>
 
     <!-- Opt-ins mirroring the upstream MPP build plus the library's own experimental annotations
          (used on itself). The MPP flags (-Xmulti-platform/-Xexpect-actual-classes/-Xcommon-sources)
          are added by the SDK from @(DotKtCommon). -->
     <DotKtKotcOptions>-opt-in=kotlin.contracts.ExperimentalContracts -opt-in=kotlin.ExperimentalMultiplatform -opt-in=kotlin.experimental.ExperimentalTypeInference -opt-in=kotlin.ExperimentalStdlibApi -opt-in=kotlin.concurrent.atomics.ExperimentalAtomicApi -opt-in=kotlinx.coroutines.InternalCoroutinesApi -opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi -opt-in=kotlinx.coroutines.DelicateCoroutinesApi -opt-in=kotlinx.coroutines.ObsoleteCoroutinesApi -opt-in=kotlinx.coroutines.FlowPreview</DotKtKotcOptions>
-
-    <AtomicFuClrDll Condition="'$(AtomicFuClrDll)' == ''">$(MSBuildProjectDirectory)/../dotktx.atomicfu/dist/dotktx.atomicfu.dll</AtomicFuClrDll>
   </PropertyGroup>
 
   <!-- Common (expect) fragment: all of src/common, plus src/concurrent EXCEPT its one actual. -->
@@ -36,15 +39,14 @@
     <KotlinCompile Remove="vendor/**/*.kt" />
     <KotlinCompile Remove="scratch/**/*.kt" />
     <KotlinCompile Remove="out/**/*.kt" />
+    <KotlinCompile Remove="artifacts/**/*.kt" />
   </ItemGroup>
 
-  <!-- atomicfu CLR dll (packages kotlinx.atomicfu[.locks]). Direct reference for now; the end state is
-       <PackageReference Include="dotktx.atomicfu" ... /> once that package is on the feed. -->
+  <!-- NuGet normalizes 0.9.1+0.33.0 to 0.9.1; resolve atomicfu from the remote dotkt feed. -->
   <ItemGroup>
-    <Reference Include="dotktx.atomicfu">
-      <HintPath>$(AtomicFuClrDll)</HintPath>
-      <Private>true</Private>
-    </Reference>
+    <PackageReference Include="dotktx.atomicfu" Version="0.9.1" />
+    <None Include="LICENSE.Apache-2.0.txt" Pack="true" PackagePath="/" />
+    <None Include="NOTICE.txt" Pack="true" PackagePath="/" />
   </ItemGroup>
 
 </Project>
