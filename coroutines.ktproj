@@ -1,0 +1,50 @@
+<Project Sdk="DotKt.Sdk.Mpp">
+
+  <!-- kotlinx.coroutines-core ported to the CLR via dotkt. DotKt.Sdk.Mpp turns on the multiplatform
+       (common `expect` + CLR `actual`) compile mode. We map coroutines' 3-level source hierarchy
+       (common <- concurrent <- clr) onto dotkt's 2-fragment split:
+         common fragment  = src/common + src/concurrent  (all the `expect`s + shared impl)
+         platform (CLR)   = src/clr + src/concurrent/internal/LockFreeLinkedList.kt (the `actual`s)
+       LockFreeLinkedList.kt is concurrent's only `actual`, so it moves to the platform fragment;
+       everything else in concurrent is expect/shared and stays common. -->
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>dotktx.coroutines</AssemblyName>
+    <Nullable>disable</Nullable>
+
+    <!-- Opt-ins mirroring the upstream MPP build plus the library's own experimental annotations
+         (used on itself). The MPP flags (-Xmulti-platform/-Xexpect-actual-classes/-Xcommon-sources)
+         are added by the SDK from @(DotKtCommon). -->
+    <DotKtKotcOptions>-opt-in=kotlin.contracts.ExperimentalContracts -opt-in=kotlin.ExperimentalMultiplatform -opt-in=kotlin.experimental.ExperimentalTypeInference -opt-in=kotlin.ExperimentalStdlibApi -opt-in=kotlin.concurrent.atomics.ExperimentalAtomicApi -opt-in=kotlinx.coroutines.InternalCoroutinesApi -opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi -opt-in=kotlinx.coroutines.DelicateCoroutinesApi -opt-in=kotlinx.coroutines.ObsoleteCoroutinesApi -opt-in=kotlinx.coroutines.FlowPreview</DotKtKotcOptions>
+
+    <AtomicFuClrDll Condition="'$(AtomicFuClrDll)' == ''">$(MSBuildProjectDirectory)/../dotktx.atomicfu/dist/dotktx.atomicfu.dll</AtomicFuClrDll>
+  </PropertyGroup>
+
+  <!-- Common (expect) fragment: all of src/common, plus src/concurrent EXCEPT its one actual. -->
+  <ItemGroup>
+    <DotKtCommon Include="src/common/**/*.kt" />
+    <DotKtCommon Include="src/concurrent/**/*.kt" Exclude="src/concurrent/internal/LockFreeLinkedList.kt" />
+  </ItemGroup>
+
+  <!-- Keep the test harness, the temporary atomicfu shim, and scratch probes out of the assembly.
+       (The SDK globs **/*.kt in Sdk.props, which is imported before this body, so Remove takes effect.) -->
+  <ItemGroup>
+    <KotlinCompile Remove="upstream/**/*.kt" />
+    <KotlinCompile Remove="test/**/*.kt" />
+    <KotlinCompile Remove="vendor/**/*.kt" />
+    <KotlinCompile Remove="scratch/**/*.kt" />
+    <KotlinCompile Remove="out/**/*.kt" />
+  </ItemGroup>
+
+  <!-- atomicfu CLR dll (packages kotlinx.atomicfu[.locks]). Direct reference for now; the end state is
+       <PackageReference Include="dotktx.atomicfu" ... /> once that package is on the feed. -->
+  <ItemGroup>
+    <Reference Include="dotktx.atomicfu">
+      <HintPath>$(AtomicFuClrDll)</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
