@@ -16,6 +16,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.asFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.take
@@ -218,6 +219,13 @@ fun main() {
             emit(4)
         }.map { it * 3 }.take(3).toList(mutableListOf())
         assertListEquals(listOf(3, 6, 9), flowResult, "flow/map/take/toList")
+        val source: () -> Int = { 7 }
+        val suspendingSource: suspend () -> Int = {
+            delay(5)
+            11
+        }
+        assertListEquals(listOf(7), source.asFlow().toList(mutableListOf()), "function/asFlow")
+        assertListEquals(listOf(11), suspendingSource.asFlow().toList(mutableListOf()), "suspend-function/asFlow")
         passed("flow/operators")
 
         val suspensionOrder = mutableListOf<String>()

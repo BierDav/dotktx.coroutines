@@ -75,6 +75,8 @@ public fun <T> (() -> T).asFlow(): Flow<T> = flow {
  * fun remoteCallFlow(): Flow<R> = ::remoteCall.asFlow()
  * ```
  */
+// Function and suspend-function receivers share a physical signature on the CLR.
+@kotlin.clr.ClrName("asFlowSuspend")
 public fun <T> (suspend () -> T).asFlow(): Flow<T> = flow {
     emit(invoke())
 }
