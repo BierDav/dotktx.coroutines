@@ -1,0 +1,27 @@
+<Project Sdk="DotKt.Sdk.Mpp">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>DotKtX.Coroutines</AssemblyName>
+    <PackageId>DotKtX.Coroutines</PackageId>
+    <IsPackable>true</IsPackable>
+    <Version>0.9.3+1.11.0</Version>
+    <Authors>yutaka,JetBrains</Authors>
+    <Description>CLR port of kotlinx.coroutines 1.11.0 for DotKt.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <DotKtKotcOptions>-opt-in=kotlin.contracts.ExperimentalContracts -opt-in=kotlin.ExperimentalMultiplatform -opt-in=kotlin.experimental.ExperimentalTypeInference -opt-in=kotlin.ExperimentalStdlibApi -opt-in=kotlin.concurrent.atomics.ExperimentalAtomicApi -opt-in=kotlinx.coroutines.InternalCoroutinesApi -opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi -opt-in=kotlinx.coroutines.DelicateCoroutinesApi -opt-in=kotlinx.coroutines.ObsoleteCoroutinesApi -opt-in=kotlinx.coroutines.FlowPreview</DotKtKotcOptions>
+  </PropertyGroup>
+
+  <!-- Fold commonMain + concurrentMain into the common fragment. The concurrent
+       LockFreeLinkedList actual remains in the CLR fragment, matching the upstream hierarchy. -->
+  <ItemGroup>
+    <DotKtCommon Include="commonMain/kotlin/**/*.kt" />
+    <DotKtCommon Include="concurrentMain/kotlin/**/*.kt"
+                 Exclude="concurrentMain/kotlin/kotlinx/coroutines/internal/LockFreeLinkedList.kt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DotKtX.AtomicFU" Version="0.9.3" />
+    <None Include="../../LICENSE.txt" Pack="true" PackagePath="/" />
+    <None Include="../../NOTICE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

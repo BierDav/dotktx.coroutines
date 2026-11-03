@@ -1,14 +1,11 @@
-# Build outputs
-bin/
-obj/
-out/
+# Generated outputs and local package feeds/caches
 artifacts/
-
-# Build / survey logs
+**/bin/
+**/obj/
+**/out/
+dist/
 *.log
-
-# Local backups
 *.bak
 
-# Reference clone of Kotlin/kotlinx.coroutines (tag 1.11.0); has its own .git, re-clone when needed
+# Optional reference checkout; never required by build, test, or pack
 upstream/
