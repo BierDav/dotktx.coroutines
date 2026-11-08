@@ -1,16 +1,16 @@
 # DotKtX.Coroutines
 
 A CLR port of `kotlinx.coroutines` **1.11.0**, built from Kotlin MPP sources with
-`DotKt.Sdk.Mpp` **0.9.20**. The NuGet ID and assembly name are **DotKtX.Coroutines**;
+`DotKt.Sdk.Mpp` **0.9.22**. The NuGet ID and assembly name are **DotKtX.Coroutines**;
 the Kotlin package remains `kotlinx.coroutines`.
 
 ```xml
-<PackageReference Include="DotKtX.Coroutines" Version="0.9.4" />
+<PackageReference Include="DotKtX.Coroutines" Version="0.9.5" />
 ```
 
 The project uses .NET SDK 10, a JRE on PATH, and the DotKt feed configured in `NuGet.config`.
-It depends on `DotKtX.AtomicFU` **0.9.4** and `DotKt.Stdlib` **0.9.20**. The package's full
-version is `0.9.4+1.11.0`; NuGet uses `0.9.4` for restore and the package filename.
+It depends on `DotKtX.AtomicFU` **0.9.5** and `DotKt.Stdlib` **0.9.22**. The package's full
+version is `0.9.5+1.11.0`; NuGet uses `0.9.5` for restore and the package filename.
 NuGet IDs are case-insensitive, so a new package version separates the renamed CLR assembly from 0.9.2.
 
 ## Layout
@@ -41,7 +41,7 @@ bash scripts/pack.sh
 ```
 
 The DLL is written to `artifacts/bin/DotKtX.Coroutines/Release/net10.0/DotKtX.Coroutines.dll`.
-The package is written to `artifacts/packages/DotKtX.Coroutines.0.9.4.nupkg`.
+The package is written to `artifacts/packages/DotKtX.Coroutines.0.9.5.nupkg`.
 
 When validating the renamed AtomicFU before publishing it, first run `bash scripts/pack.sh`
 in `dotktx.atomicfu`, then supply its package directory:
@@ -55,3 +55,7 @@ The smoke gate covers coroutine builders, suspension, cancellation, exception pr
 custom/default/Main dispatchers, channels, Flow, and AtomicFU consumption from separate assemblies.
 It asserts behavior inside the program and compares stdout with `tests/smoke/expected.txt`.
 Verification logs are saved in `artifacts/verification/`.
+
+Validation on 2026-11-09: Release build and the complete functional smoke gate
+passed with .NET SDK `10.0.401`, DotKt SDK/Toolchain/Stdlib `0.9.22` and
+AtomicFU `0.9.5`. The `0.9.5+1.11.0` package targets the updated dependency graph.
