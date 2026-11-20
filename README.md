@@ -1,16 +1,18 @@
 # DotKtX.Coroutines
 
 A CLR port of `kotlinx.coroutines` **1.11.0**, built from Kotlin MPP sources with
-`DotKt.Sdk.Mpp` **0.9.25**. The NuGet ID and assembly name are **DotKtX.Coroutines**;
+`DotKt.Sdk.Mpp` **0.9.28**. The NuGet ID and assembly name are **DotKtX.Coroutines**;
 the Kotlin package remains `kotlinx.coroutines`.
 
 ```xml
-<PackageReference Include="DotKtX.Coroutines" Version="0.9.7" />
+<PackageReference Include="DotKtX.Coroutines" Version="[0.9.8]" />
 ```
 
 The project uses .NET SDK 10, a JRE on PATH, and the DotKt feed configured in `NuGet.config`.
-It depends on `DotKtX.AtomicFU` **0.9.7** and `DotKt.Stdlib` **0.9.25**. The package's full
-version is `0.9.7+1.11.0`; NuGet uses `0.9.7` for restore and the package filename.
+It requires `DotKtX.AtomicFU` **0.9.8** built with the same toolchain and exactly `DotKt.Stdlib` **0.9.28**.
+The full package version is `0.9.8+1.11.0`. NuGet uses `0.9.8` for restore and the package filename.
+The published `0.9.7` package was built with SDK/Toolchain/Stdlib `0.9.25`; the
+current source uses `0.9.28`.
 NuGet IDs are case-insensitive, so a new package version separates the renamed CLR assembly from 0.9.2.
 
 ## Layout
@@ -41,9 +43,9 @@ bash scripts/pack.sh
 ```
 
 The DLL is written to `artifacts/bin/DotKtX.Coroutines/Release/net10.0/DotKtX.Coroutines.dll`.
-The package is written to `artifacts/packages/DotKtX.Coroutines.0.9.7.nupkg`.
+The package is written to `artifacts/packages/DotKtX.Coroutines.0.9.8.nupkg`.
 
-When validating the renamed AtomicFU before publishing it, first run `bash scripts/pack.sh`
+For local validation before publication, first run `bash scripts/pack.sh`
 in `dotktx.atomicfu`, then supply its package directory:
 
 ```bash
@@ -59,3 +61,7 @@ Verification logs are saved in `artifacts/verification/`.
 Validation on 2026-11-17: Release build and the complete functional smoke gate
 passed with .NET SDK `10.0.401`, DotKt SDK/Toolchain/Stdlib `0.9.25` and
 AtomicFU `0.9.7`. The `0.9.7+1.11.0` package targets the updated dependency graph.
+
+Validation on 2026-11-18: the source Release build and complete functional smoke
+gate passed with .NET SDK `11.0.100`, DotKt SDK/Toolchain/Stdlib `0.9.27`, and
+published AtomicFU `0.9.7`.
