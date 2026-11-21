@@ -95,10 +95,8 @@ private class AwaitAll<T>(private val deferreds: Array<out Deferred<T>>) {
     private inner class AwaitAllNode(private val continuation: CancellableContinuation<List<T>>) : JobNode() {
         lateinit var handle: DisposableHandle
 
-        // Use the shared cancellation interface across the nullable atomic slot.
-        // DotKt 0.9.29 cannot lower the captured inner disposer type here.
-        private val _disposer = atomic<CancelHandler?>(null)
-        var disposer: CancelHandler?
+        private val _disposer = atomic<DisposeHandlersOnCancel?>(null)
+        var disposer: DisposeHandlersOnCancel?
             get() = _disposer.value
             set(value) { _disposer.value = value }
 
@@ -111,7 +109,7 @@ private class AwaitAll<T>(private val deferreds: Array<out Deferred<T>>) {
                     continuation.completeResume(token)
                     // volatile read of disposer AFTER continuation is complete
                     // and if disposer was already set (all handlers where already installed, then dispose them all)
-                    disposer?.invoke(null)
+                    disposer?.disposeAll()
                 }
             } else if (notCompletedCount.decrementAndGet() == 0) {
                 continuation.resume(deferreds.map { it.getCompleted() })
