@@ -1,6 +1,7 @@
 PASS runBlocking
 PASS launch/join
 PASS async/await
+PASS awaitAll/failure-and-cancellation
 PASS delay/asynchronous-resume
 PASS cancellation/exception-propagation
 PASS withContext/continuation-interception

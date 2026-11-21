@@ -5,6 +5,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlinx.atomicfu.atomic
 import kotlinx.atomicfu.atomicArrayOfNulls
 import kotlinx.atomicfu.update
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
@@ -12,6 +13,7 @@ import kotlinx.coroutines.MainCoroutineDispatcher
 import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.setMain
 import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -91,6 +93,28 @@ fun main() {
         }.await()
         assertEquals(42, answer, "async result")
         passed("async/await")
+
+        supervisorScope {
+            val pending = CompletableDeferred<Int>()
+            val failing = CompletableDeferred<Int>()
+            val waiting = async(start = CoroutineStart.UNDISPATCHED) {
+                awaitAll(pending, failing)
+            }
+            failing.completeExceptionally(IllegalArgumentException("awaitAll-boom"))
+            val failure = try {
+                waiting.await()
+                "missing"
+            } catch (e: IllegalArgumentException) {
+                e.message ?: "null"
+            }
+            assertEquals("awaitAll-boom", failure, "awaitAll did not propagate the later failure")
+
+            val cancelledWait = launch(start = CoroutineStart.UNDISPATCHED) { awaitAll(pending) }
+            cancelledWait.cancelAndJoin()
+            assertTrue(cancelledWait.isCancelled && pending.isActive, "awaitAll cancellation leaked to a deferred")
+            pending.complete(42)
+        }
+        passed("awaitAll/failure-and-cancellation")
 
         val delayOrder = mutableListOf("entered")
         val delayed = async(start = CoroutineStart.UNDISPATCHED) {
