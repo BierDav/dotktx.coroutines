@@ -4,7 +4,7 @@
     <AssemblyName>DotKtX.Coroutines</AssemblyName>
     <PackageId>DotKtX.Coroutines</PackageId>
     <IsPackable>true</IsPackable>
-    <Version>0.9.14+1.11.0</Version>
+    <Version>0.9.15+1.11.0</Version>
     <Authors>yutaka,JetBrains</Authors>
     <Description>CLR port of kotlinx.coroutines 1.11.0 for DotKt.</Description>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="DotKtX.AtomicFU" Version="[0.9.14]" />
+    <PackageReference Include="DotKtX.AtomicFU" Version="[0.9.15]" />
     <None Include="../../LICENSE.txt" Pack="true" PackagePath="/" />
     <None Include="../../NOTICE.txt" Pack="true" PackagePath="/" />
   </ItemGroup>
