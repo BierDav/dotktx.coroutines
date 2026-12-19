@@ -1,7 +1,7 @@
 # DotKtX.Coroutines
 
 A CLR port of `kotlinx.coroutines` **1.11.0**, built from Kotlin MPP sources with
-`DotKt.Sdk.Mpp` **0.9.38**. The NuGet ID and assembly name are **DotKtX.Coroutines**;
+`DotKt.Sdk.Mpp` **0.9.39**. The NuGet ID and assembly name are **DotKtX.Coroutines**;
 the Kotlin package remains `kotlinx.coroutines`.
 
 ```xml
@@ -9,10 +9,10 @@ the Kotlin package remains `kotlinx.coroutines`.
 ```
 
 The project uses .NET SDK 10, a JRE on PATH, and the DotKt feed configured in `NuGet.config`.
-It requires `DotKtX.AtomicFU` **0.9.18** built with the same toolchain and exactly `DotKt.Stdlib` **0.9.38**.
+It requires `DotKtX.AtomicFU` **0.9.19** built with the same toolchain and exactly `DotKt.Stdlib` **0.9.39**.
 The full package version is `0.9.17+1.11.0`. NuGet uses `0.9.17` for restore and the package filename.
 The published `0.9.7` package was built with SDK/Toolchain/Stdlib `0.9.25`; the
-current source uses `0.9.38`.
+current source uses `0.9.39`.
 NuGet IDs are case-insensitive, so a new package version separates the renamed CLR assembly from 0.9.2.
 
 ## Layout
