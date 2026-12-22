@@ -9,3 +9,6 @@ dist/
 
 # Optional reference checkout; never required by build, test, or pack
 upstream/
+
+# Packages of the patched DotKt SDK
+patched-feed/
